@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WEBNORA — Modern Website Design & Digital Experiences</title>
+<meta name="description" content="WEBNORA creates modern websites and digital experiences with thoughtful design, responsive development, and attention to detail.">
+<meta name="theme-color" content="#11152B">
+<meta property="og:type" content="website">
+<meta property="og:title" content="WEBNORA — Modern Website Design & Digital Experiences">
+<meta property="og:description" content="WEBNORA creates modern websites and digital experiences with thoughtful design, responsive development, and attention to detail.">
+<meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1200' height='630' fill='%2311152B'/%3E%3Ccircle cx='980' cy='120' r='260' fill='url(%23g)' opacity='.35'/%3E%3Ctext x='80' y='340' font-family='Arial' font-weight='800' font-size='110' fill='white'%3EWEBNORA%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233B82F6'/%3E%3Cstop offset='1' stop-color='%237C3AED'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2311152B'/%3E%3Cpath d='M12 20l8 26 12-18 12 18 8-26' fill='none' stroke='url(%23g)' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#3B82F6;--purple:#7C3AED;
+  --bg:#11152B;--bg2:#171D38;--card:#1C2342;
+  --text:#fff;--muted:#A8B1CC;--border:rgba(124,140,200,.18);
+  --grad:linear-gradient(135deg,#3B82F6 0%,#7C3AED 100%);
+  --radius:22px;
+  --font:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
+.container{width:min(1180px,100% - 40px);margin-inline:auto}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:10px 16px;border-radius:10px;z-index:200}
+.skip:focus{left:12px}
+
+/* ambient background */
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 600px at 85% -10%,rgba(124,58,237,.22),transparent 60%),
+  radial-gradient(800px 600px at -10% 30%,rgba(59,130,246,.14),transparent 60%),var(--bg)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .3s,box-shadow .3s,background .3s,border-color .3s;position:relative;white-space:nowrap}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 10px 30px -10px rgba(124,58,237,.7)}
+.btn-primary::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(135deg,#7C3AED,#3B82F6);opacity:0;transition:opacity .35s}
+.btn-primary>*{position:relative}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px rgba(59,130,246,.75)}
+.btn-primary:hover::before{opacity:1}
+.btn-ghost{border:1px solid var(--border);background:rgba(255,255,255,.03);color:#fff}
+.btn-ghost:hover{border-color:rgba(59,130,246,.6);background:rgba(59,130,246,.08);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;transition:transform .3s}
+.btn:hover svg{transform:translateX(3px)}
+
+/* nav */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:100;transition:background .3s,border-color .3s,backdrop-filter .3s;border-bottom:1px solid transparent}
+header.nav.scrolled{background:rgba(17,21,43,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:76px;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.14em;font-size:18px}
+.logo-mark{width:34px;height:34px;flex:none}
+.logo b{color:var(--blue);font-weight:800}
+.nav-links{display:flex;align-items:center;gap:34px;list-style:none}
+.nav-links a{position:relative;font-size:15px;font-weight:600;color:var(--muted);padding:6px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--grad);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{transform:scaleX(1);transform-origin:left}
+.nav-cta{min-height:44px;padding:0 22px}
+.burger{display:none;width:46px;height:46px;border-radius:14px;border:1px solid var(--border);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.burger span{display:block;width:20px;height:2px;background:#fff;border-radius:2px;transition:transform .3s,opacity .3s}
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none}
+
+/* hero */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:130px 0 90px;overflow:hidden}
+.grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(124,140,200,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,200,.08) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse 70% 60% at 65% 40%,#000 20%,transparent 75%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 65% 40%,#000 20%,transparent 75%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--muted);padding:8px 16px;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.03)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 12px var(--blue)}
+h1{font-size:clamp(40px,6.4vw,82px);line-height:1.04;letter-spacing:-.035em;font-weight:800;margin:26px 0 24px}
+.hero p.lead{font-size:clamp(16px,1.6vw,19px);color:var(--muted);max-width:540px}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:38px}
+.scroll-ind{display:flex;align-items:center;gap:14px;margin-top:56px;color:var(--muted);font-size:12px;letter-spacing:.2em;font-weight:700}
+.mouse{width:24px;height:38px;border:1.5px solid var(--muted);border-radius:14px;position:relative}
+.mouse::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;border-radius:2px;background:var(--blue);animation:wheel 1.8s infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(12px)}}
+
+.hero-visual{position:relative;height:540px}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.75}
+.orb.o1{width:300px;height:300px;background:var(--blue);top:30px;right:40px;opacity:.5}
+.orb.o2{width:280px;height:280px;background:var(--purple);bottom:20px;left:20px;opacity:.55}
+.glass{position:absolute;background:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 30px 60px -20px rgba(0,0,0,.55)}
+.g-main{width:min(360px,84%);height:300px;top:90px;left:50%;margin-left:-160px;padding:18px;animation:float 8s ease-in-out infinite}
+.g-bar{display:flex;gap:6px;margin-bottom:16px}
+.g-bar i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.28)}
+.g-line{height:10px;border-radius:6px;background:rgba(255,255,255,.14);margin-bottom:10px}
+.g-hero{height:92px;border-radius:14px;background:var(--grad);margin:14px 0;position:relative;overflow:hidden}
+.g-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.35),transparent 50%)}
+.g-row{display:flex;gap:10px}
+.g-row div{flex:1;height:58px;border-radius:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.g-chip{top:20px;right:0;padding:14px 18px;display:flex;align-items:center;gap:12px;animation:float 6.5s ease-in-out -2s infinite}
+.g-chip .dot{width:34px;height:34px;border-radius:10px;background:var(--grad);display:grid;place-items:center}
+.g-chip small{display:block;color:var(--muted);font-size:11px;line-height:1.2}
+.g-chip strong{font-size:14px;line-height:1.3}
+.g-stat{bottom:60px;right:-6px;padding:16px 18px;width:190px;animation:float 7.5s ease-in-out -4s infinite}
+.g-stat .bars{display:flex;align-items:flex-end;gap:7px;height:56px;margin-top:10px}
+.g-stat .bars i{flex:1;border-radius:5px 5px 2px 2px;background:var(--grad)}
+.g-stat span{font-size:12px;color:var(--muted);font-weight:600}
+.g-pal{bottom:10px;left:-6px;padding:14px;display:flex;gap:8px;animation:float 9s ease-in-out -1s infinite}
+.g-pal i{width:30px;height:30px;border-radius:50%}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+
+/* sections */
+section{position:relative}
+.sec{padding:120px 0}
+.sec.alt{background:linear-gradient(180deg,transparent,rgba(23,29,56,.75) 15%,rgba(23,29,56,.75) 85%,transparent)}
+.sec-head{max-width:680px;margin-bottom:60px}
+.sec-head.center{margin-inline:auto;text-align:center}
+.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--blue);margin-bottom:16px;text-transform:uppercase}
+h2{font-size:clamp(32px,4.4vw,54px);line-height:1.1;letter-spacing:-.03em;font-weight:800}
+.sec-head p{color:var(--muted);margin-top:18px;font-size:17px}
+
+/* services */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{position:relative;background:linear-gradient(180deg,var(--card),rgba(28,35,66,.6));border:1px solid var(--border);border-radius:var(--radius);padding:38px 32px;transition:transform .45s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s;overflow:hidden}
+.card::before{content:"";position:absolute;top:-1px;left:30px;right:30px;height:2px;background:var(--grad);opacity:.55;transition:opacity .4s,left .4s,right .4s}
+.card::after{content:"";position:absolute;width:240px;height:240px;right:-90px;top:-90px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.28),transparent 70%);opacity:0;transition:opacity .5s}
+.card:hover{transform:translateY(-8px);border-color:rgba(124,92,237,.5);box-shadow:0 30px 60px -28px rgba(59,100,246,.55)}
+.card:hover::before{opacity:1;left:0;right:0}
+.card:hover::after{opacity:1}
+.icon{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.3);margin-bottom:28px;position:relative;z-index:1}
+.icon svg{width:30px;height:30px;stroke:url(#ig);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.card h3{font-size:22px;letter-spacing:-.01em;margin-bottom:12px;position:relative;z-index:1}
+.card p{color:var(--muted);font-size:15.5px;position:relative;z-index:1}
+
+/* portfolio */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px}
+.work{background:var(--card);border:1px solid var(--border);border-radius:26px;overflow:hidden;display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .4s,border-color .4s}
+.work:hover{transform:translateY(-8px);border-color:rgba(124,92,237,.5);box-shadow:0 34px 70px -30px rgba(59,100,246,.6)}
+.work-prev{padding:26px 26px 0;aspect-ratio:16/11;display:flex;align-items:flex-end;position:relative;overflow:hidden}
+.work-prev .site{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.work:hover .site{transform:translateY(-10px) scale(1.015)}
+.pv-lum{background:radial-gradient(circle at 20% 0%,#3a2e22,#141110 70%)}
+.pv-bld{background:radial-gradient(circle at 80% 0%,#2a2a33,#0b0b0e 70%)}
+.pv-vel{background:radial-gradient(circle at 70% 0%,#f9e3e0,#e9cfd0 70%)}
+.pv-flo{background:radial-gradient(circle at 20% 0%,#243a78,#0e1530 70%)}
+.site{width:100%;height:100%;border-radius:14px 14px 0 0;overflow:hidden;box-shadow:0 -10px 50px rgba(0,0,0,.35);display:flex;flex-direction:column;font-size:12px}
+.s-bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 12px;flex:none}
+.s-bar i{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3}
+.s-nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;font-size:10px;letter-spacing:.14em;flex:none}
+.s-nav em{font-style:normal;opacity:.6}
+.s-body{flex:1;padding:6px 20px 0;min-height:0}
+/* Lumière */
+.site.lum{background:#f6efe2;color:#2a2118}
+.lum .s-nav b{font-family:'Playfair Display',serif;font-size:15px;letter-spacing:.2em;font-weight:500}
+.lum .s-body{display:grid;grid-template-columns:1.1fr .9fr;gap:16px;align-items:center}
+.lum h4{font-family:'Playfair Display',serif;font-size:28px;line-height:1.05;font-weight:500}
+.lum h4 i{color:#a8814a}
+.lum .s-body p{opacity:.65;margin:10px 0;font-size:10px}
+.lum .pill{display:inline-block;padding:6px 14px;background:#2a2118;color:#f6efe2;font-size:9px;letter-spacing:.14em}
+.lum .plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9b983,#8a5d2d 60%,#3a2412);position:relative;box-shadow:inset 0 0 0 10px #f6efe2,inset 0 0 0 11px #c9b28a}
+.lum .plate::after{content:"";position:absolute;inset:28%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#e8d0a0,#9a6a35)}
+/* Blend */
+.site.bld{background:#0d0d10;color:#fff}
+.bld .s-nav b{font-weight:800;letter-spacing:.3em;font-size:12px}
+.bld .s-body{position:relative;display:flex;flex-direction:column;justify-content:center}
+.bld h4{font-size:44px;line-height:.92;font-weight:800;letter-spacing:-.04em;text-transform:uppercase}
+.bld h4 span{color:transparent;-webkit-text-stroke:1.5px #fff}
+.bld h4 u{text-decoration:none;color:#e8b04a}
+.bld .strip{position:absolute;right:20px;top:14px;width:54px;height:120px;background:repeating-linear-gradient(135deg,#e8b04a 0 8px,#0d0d10 8px 16px);border-radius:30px;opacity:.9}
+.bld .pill{align-self:flex-start;margin-top:12px;padding:7px 16px;background:#e8b04a;color:#0d0d10;font-weight:800;font-size:9px;letter-spacing:.14em}
+/* Velora */
+.site.vel{background:#fbf3f0;color:#4a3236}
+.vel .s-nav b{font-family:'Playfair Display',serif;font-style:italic;font-size:17px;letter-spacing:.08em;font-weight:500}
+.vel .s-body{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
+.vel h4{font-family:'Playfair Display',serif;font-size:25px;line-height:1.1;font-weight:500}
+.vel h4 i{color:#c98b8f}
+.vel .s-body p{opacity:.65;margin:10px 0;font-size:10px}
+.vel .pill{display:inline-block;padding:7px 16px;border-radius:999px;background:#c98b8f;color:#fff;font-size:9px;letter-spacing:.1em}
+.vel .arch{height:100%;max-height:150px;border-radius:90px 90px 0 0;background:linear-gradient(180deg,#f0c9c5,#d9a2a3);position:relative;overflow:hidden;align-self:end}
+.vel .arch::after{content:"";position:absolute;width:70%;height:70%;left:15%;bottom:-10%;border-radius:50% 50% 0 0;background:#fbf3f0;opacity:.55}
+/* Flowbase */
+.site.flo{background:#0b1024;color:#e8ecff}
+.flo .s-nav b{font-weight:800;letter-spacing:.02em;font-size:13px;letter-spacing:0}
+.flo .s-body{display:grid;grid-template-columns:.9fr 1.1fr;gap:14px;align-items:center}
+.flo h4{font-size:19px;line-height:1.15;letter-spacing:-.02em}
+.flo .s-body p{opacity:.6;margin:8px 0;font-size:9.5px}
+.flo .pill{display:inline-block;padding:6px 14px;border-radius:8px;background:var(--grad);font-size:9px;font-weight:700}
+.flo .dash{background:#141b3a;border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:10px;align-self:end;height:130px;display:flex;flex-direction:column;gap:8px}
+.flo .kpis{display:flex;gap:6px}
+.flo .kpis i{flex:1;height:26px;border-radius:6px;background:rgba(255,255,255,.07)}
+.flo .kpis i:first-child{background:rgba(59,130,246,.35)}
+.flo .chart{flex:1;display:flex;align-items:flex-end;gap:5px}
+.flo .chart i{flex:1;background:linear-gradient(180deg,#3B82F6,#7C3AED);border-radius:4px 4px 0 0;opacity:.9}
+.work-info{padding:28px 30px 32px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid var(--border);color:var(--muted)}
+.tag.c{color:#9db7ff;border-color:rgba(59,130,246,.4);background:rgba(59,130,246,.1)}
+.work h3{font-size:26px;letter-spacing:-.01em;margin-top:6px}
+.work p{color:var(--muted);font-size:15px;flex:1}
+.view{margin-top:10px;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;padding:11px 22px;border-radius:999px;border:1px solid var(--border);transition:all .3s}
+.view svg{width:16px;height:16px;transition:transform .3s}
+.view:hover{background:var(--grad);border-color:transparent}
+.view:hover svg{transform:translate(3px,-3px)}
+.note{margin-top:34px;text-align:center;color:var(--muted);font-size:13.5px}
+
+/* why */
+.why{display:grid;grid-template-columns:1fr 1.25fr;gap:70px;align-items:start}
+.why .sec-head{margin:0;position:sticky;top:120px}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.feat{padding:30px 26px;border-radius:20px;background:rgba(28,35,66,.55);border:1px solid var(--border);transition:border-color .35s,transform .35s,background .35s}
+.feat:hover{border-color:rgba(59,130,246,.5);transform:translateY(-5px);background:rgba(28,35,66,.9)}
+.feat .n{font-size:13px;font-weight:800;letter-spacing:.14em;margin-bottom:18px;display:block}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:15px}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;position:relative;counter-reset:s}
+.steps::before{content:"";position:absolute;top:29px;left:7%;right:7%;height:2px;background:linear-gradient(90deg,var(--blue),var(--purple));opacity:.35}
+.step{position:relative;text-align:center;padding:0 6px}
+.num{width:60px;height:60px;border-radius:50%;margin:0 auto 24px;display:grid;place-items:center;font-weight:800;font-size:17px;background:var(--bg);border:2px solid transparent;background-image:linear-gradient(var(--bg),var(--bg)),var(--grad);background-origin:border-box;background-clip:padding-box,border-box;box-shadow:0 0 30px -4px rgba(124,58,237,.6);position:relative;z-index:1;transition:transform .4s}
+.step:hover .num{transform:scale(1.1)}
+.step h3{font-size:21px;margin-bottom:10px}
+.step p{color:var(--muted);font-size:15px;max-width:240px;margin-inline:auto}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.about-visual{aspect-ratio:1;max-width:460px;position:relative;border-radius:34px;border:1px solid var(--border);background:linear-gradient(160deg,var(--card),var(--bg2));overflow:hidden;display:grid;place-items:center}
+.about-visual::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(124,140,200,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,200,.1) 1px,transparent 1px);background-size:38px 38px}
+.about-visual .orb{filter:blur(50px)}
+.about-visual svg{width:46%;position:relative;filter:drop-shadow(0 0 30px rgba(124,58,237,.6))}
+.about-text p{color:var(--muted);font-size:17px;margin-top:22px}
+.about-text p:first-of-type{margin-top:26px}
+
+/* contact */
+.contact-box{border-radius:36px;border:1px solid var(--border);padding:70px 60px;background:radial-gradient(700px 400px at 100% 0%,rgba(124,58,237,.25),transparent 60%),radial-gradient(600px 400px at 0% 100%,rgba(59,130,246,.18),transparent 60%),var(--card);display:grid;grid-template-columns:.9fr 1.1fr;gap:60px}
+.contact-box h2{margin-bottom:20px}
+.contact-box .lead{color:var(--muted);font-size:17px}
+.mail{display:inline-flex;align-items:center;gap:12px;margin-top:32px;font-weight:700;font-size:17px;word-break:break-all}
+.mail span{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--grad);flex:none}
+.mail svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:1.8}
+.mail:hover b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em}
+input,select,textarea{font:inherit;width:100%;background:rgba(17,21,43,.7);border:1px solid var(--border);border-radius:14px;color:#fff;padding:14px 16px;min-height:50px;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:130px;resize:vertical}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='8' fill='none' stroke='%23A8B1CC' stroke-width='2'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center}
+select option{background:#171D38}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,130,246,.18)}
+.field.err input,.field.err select,.field.err textarea{border-color:#f87171}
+.msg{font-size:12.5px;color:#fca5a5;min-height:0;display:none}
+.field.err .msg{display:block}
+.form-foot{grid-column:1/-1;display:flex;flex-direction:column;gap:14px}
+.form-foot .btn{width:100%}
+.status{font-size:14px;color:var(--muted);padding:14px 16px;border-radius:14px;border:1px solid var(--border);background:rgba(17,21,43,.6);display:none}
+.status.show{display:block}
+.status.ok{border-color:rgba(59,130,246,.5);color:#cfe0ff}
+.status a{color:#9db7ff;text-decoration:underline}
+.hint{font-size:12.5px;color:var(--muted);text-align:center}
+
+/* footer */
+footer{border-top:1px solid var(--border);background:rgba(13,17,35,.7);padding:70px 0 30px;margin-top:40px}
+.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.2fr;gap:40px}
+.foot p.desc{color:var(--muted);font-size:15px;margin-top:18px;max-width:320px}
+.foot h4{font-size:13px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:18px;color:#fff}
+.foot ul{list-style:none;display:grid;gap:10px}
+.foot li a,.foot li span{color:var(--muted);font-size:15px;transition:color .25s}
+.foot li a:hover{color:#fff}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:1px solid var(--border);margin-top:50px;padding-top:26px;color:var(--muted);font-size:14px}
+.to-top{width:46px;height:46px;border-radius:14px;border:1px solid var(--border);display:grid;place-items:center;transition:all .3s}
+.to-top:hover{background:var(--grad);border-color:transparent;transform:translateY(-3px)}
+.to-top svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+
+/* modal */
+dialog{margin:auto;border:1px solid var(--border);border-radius:28px;background:var(--bg2);color:#fff;width:min(760px,calc(100% - 32px));max-height:92vh;overflow:auto;padding:0}
+dialog::backdrop{background:rgba(6,8,20,.8);backdrop-filter:blur(6px)}
+.dlg-prev{aspect-ratio:16/10;padding:30px 30px 0;display:flex;align-items:flex-end}
+.dlg-info{padding:30px 34px 34px}
+.dlg-info h3{font-size:28px;margin:12px 0 10px}
+.dlg-info p{color:var(--muted)}
+.dlg-close{position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:12px;background:rgba(17,21,43,.8);border:1px solid var(--border);z-index:2;font-size:20px;line-height:1}
+.dlg-close:hover{background:var(--grad)}
+.dlg-wrap{position:relative}
+.dlg-prev .site{font-size:14px}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+
+/* responsive */
+@media(max-width:1020px){
+  .hero-in{grid-template-columns:1fr}
+  .hero-visual{height:440px;max-width:520px;margin:0 auto;width:100%}
+  .cards3{grid-template-columns:1fr}
+  .why{grid-template-columns:1fr;gap:40px}
+  .why .sec-head{position:static}
+  .about{grid-template-columns:1fr;gap:44px}
+  .about-visual{max-width:360px}
+  .contact-box{grid-template-columns:1fr;padding:48px 32px;gap:40px}
+  .foot{grid-template-columns:1fr 1fr}
+}
+@media(max-width:860px){
+  .nav-links,.nav-cta{display:none}
+  .burger{display:flex}
+  .mobile-menu{display:block;position:fixed;inset:76px 0 auto 0;background:rgba(17,21,43,.97);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--border);padding:12px 20px 28px;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .35s,opacity .35s,visibility .35s;z-index:99}
+  .mobile-menu.open{transform:none;opacity:1;visibility:visible}
+  .mobile-menu a.ml{display:block;padding:16px 4px;font-size:20px;font-weight:700;border-bottom:1px solid var(--border)}
+  .mobile-menu .btn{width:100%;margin-top:22px}
+  .work-grid{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:0;padding-left:0}
+  .steps::before{left:29px;right:auto;top:30px;bottom:30px;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),var(--purple))}
+  .step{text-align:left;display:grid;grid-template-columns:60px 1fr;gap:0 22px;padding:0 0 38px}
+  .step:last-child{padding-bottom:0}
+  .num{margin:0;grid-row:span 2}
+  .step p{margin:0;max-width:none}
+  .step h3{margin-top:14px}
+}
+@media(max-width:640px){
+  .sec{padding:84px 0}
+  .hero{padding:112px 0 70px}
+  .hero-btns .btn{flex:1 1 100%}
+  .hero-visual{height:380px}
+  .g-main{height:250px;margin-left:-130px;width:260px;top:70px}
+  .g-chip{right:-4px;top:6px;transform-origin:right}
+  .g-stat{width:160px;bottom:30px;right:-4px}
+  .feats{grid-template-columns:1fr}
+  form{grid-template-columns:1fr}
+  .contact-box{padding:40px 22px;border-radius:28px}
+  .foot{grid-template-columns:1fr}
+  .foot-bottom{flex-direction:column;align-items:flex-start}
+  .work-info{padding:24px 22px 28px}
+  .bld h4{font-size:34px}
+  .lum h4{font-size:22px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="ambient" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="ig" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B82F6"/><stop offset="1" stop-color="#7C3AED"/></linearGradient>
+    <symbol id="mark" viewBox="0 0 64 64"><rect width="64" height="64" rx="18" fill="#171D38"/><rect x=".75" y=".75" width="62.5" height="62.5" rx="17.5" fill="none" stroke="rgba(124,140,200,.35)" stroke-width="1.5"/><path d="M12 20l8 26 12-18 12 18 8-26" fill="none" stroke="url(#ig)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M7 17L17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <div class="container nav-in">
+    <a href="#home" class="logo" aria-label="WEBNORA home"><svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg><span>WEB<b>NORA</b></span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a href="#contact" class="btn btn-primary nav-cta"><span>Let's Talk</span></a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mmenu">
+    <a class="ml" href="#home">Home</a>
+    <a class="ml" href="#services">Services</a>
+    <a class="ml" href="#portfolio">Portfolio</a>
+    <a class="ml" href="#about">About</a>
+    <a class="ml" href="#contact">Contact</a>
+    <a class="btn btn-primary" href="#contact"><span>Let's Talk</span></a>
+  </div>
+</header>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="grid-bg" aria-hidden="true"></div>
+  <div class="container hero-in">
+    <div>
+      <span class="eyebrow reveal"><i></i>INDEPENDENT DIGITAL STUDIO</span>
+      <h1 class="reveal" style="--d:.1s">Digital <span class="grad-text">Experiences.</span><br>Designed to Make an <span class="grad-text">Impact.</span></h1>
+      <p class="lead reveal" style="--d:.2s">We design and build modern websites that help businesses stand out, connect with customers, and grow online.</p>
+      <div class="hero-btns reveal" style="--d:.3s">
+        <a href="#portfolio" class="btn btn-primary"><span>Explore Our Work</span><svg><use href="#arrow"/></svg></a>
+        <a href="#contact" class="btn btn-ghost">Start a Project</a>
+      </div>
+      <div class="scroll-ind reveal" style="--d:.45s" aria-hidden="true"><div class="mouse"></div>SCROLL</div>
+    </div>
+    <div class="hero-visual reveal" style="--d:.2s" aria-hidden="true">
+      <div class="orb o1"></div><div class="orb o2"></div>
+      <div class="glass g-main">
+        <div class="g-bar"><i></i><i></i><i></i></div>
+        <div class="g-line" style="width:55%"></div>
+        <div class="g-line" style="width:80%;opacity:.6"></div>
+        <div class="g-hero"></div>
+        <div class="g-row"><div></div><div></div><div></div></div>
+      </div>
+      <div class="glass g-chip">
+        <div class="dot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg></div>
+        <div><small>Responsive</small><strong>Mobile · Tablet · Desktop</strong></div>
+      </div>
+      <div class="glass g-stat">
+        <span>Performance</span>
+        <div class="bars"><i style="height:35%"></i><i style="height:55%"></i><i style="height:45%"></i><i style="height:78%"></i><i style="height:100%"></i></div>
+      </div>
+      <div class="glass g-pal"><i style="background:#11152B;border:1px solid rgba(255,255,255,.25)"></i><i style="background:#3B82F6"></i><i style="background:#7C3AED"></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec" id="services">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="kicker">Services</div>
+      <h2>What We Do</h2>
+      <p>Everything your brand needs to create a powerful digital presence.</p>
+    </div>
+    <div class="cards3">
+      <article class="card reveal">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2.5"/><path d="M3 9h18M8 21h8M12 18v3"/><circle cx="6.5" cy="6.5" r=".6"/></svg></div>
+        <h3>Website Design</h3>
+        <p>Modern, visually engaging website designs that communicate your brand and create a memorable first impression.</p>
+      </article>
+      <article class="card reveal" style="--d:.12s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Web Development</h3>
+        <p>Responsive, fast, and functional websites built with attention to performance, usability, and detail.</p>
+      </article>
+      <article class="card reveal" style="--d:.24s">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 8.7l5.4-.8z" transform="translate(0 1.5) scale(.92) translate(1 0)"/><path d="M4 21h16"/></svg></div>
+        <h3>UI/UX Design</h3>
+        <p>Thoughtful user experiences and intuitive interfaces that make digital products simple and enjoyable to use.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO -->
+<section class="sec alt" id="portfolio">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="kicker">Portfolio</div>
+      <h2>Selected Work</h2>
+      <p>A collection of digital concepts exploring different industries, visual identities, and user experiences.</p>
+    </div>
+    <div class="work-grid">
+
+      <article class="work reveal" data-id="lum">
+        <div class="work-prev pv-lum">
+          <div class="site lum" role="img" aria-label="Concept mockup of the LUMIÈRE fine-dining website: ivory background, serif headline and a plated dish">
+            <div class="s-bar"><i></i><i></i><i></i></div>
+            <div class="s-nav"><b>LUMIÈRE</b><em>MENU · WINE · RESERVE</em></div>
+            <div class="s-body"><div><h4>An evening,<br><i>composed.</i></h4><p>Seasonal tasting menus in an intimate dining room.</p><span class="pill">RESERVE A TABLE</span></div><div class="plate"></div></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="tags"><span class="tag">Restaurant Website Concept</span><span class="tag c">Concept Project</span></div>
+          <h3>LUMIÈRE</h3>
+          <p>A sophisticated fine-dining website concept combining elegant typography, refined visuals, and a premium restaurant experience.</p>
+          <button class="view" data-open="lum">View Project <svg><use href="#up-right"/></svg></button>
+        </div>
+      </article>
+
+      <article class="work reveal" style="--d:.12s" data-id="bld">
+        <div class="work-prev pv-bld">
+          <div class="site bld" role="img" aria-label="Concept mockup of the BLEND barbershop website: black background, bold uppercase headline and amber accents">
+            <div class="s-bar"><i></i><i></i><i></i></div>
+            <div class="s-nav"><b>BLEND</b><em>CUTS · SHAVES · BOOK</em></div>
+            <div class="s-body"><div class="strip"></div><h4>Sharp.<br><span>Clean.</span><br><u>Yours.</u></h4><span class="pill">BOOK A CHAIR</span></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="tags"><span class="tag">Barbershop Website Concept</span><span class="tag c">Concept Project</span></div>
+          <h3>BLEND</h3>
+          <p>A bold and modern barbershop website concept designed to communicate personality, confidence, and craftsmanship.</p>
+          <button class="view" data-open="bld">View Project <svg><use href="#up-right"/></svg></button>
+        </div>
+      </article>
+
+      <article class="work reveal" data-id="vel">
+        <div class="work-prev pv-vel">
+          <div class="site vel" role="img" aria-label="Concept mockup of the VELORA beauty studio website: blush tones, italic serif logo and an arch-shaped image">
+            <div class="s-bar" style="color:#4a3236"><i></i><i></i><i></i></div>
+            <div class="s-nav"><b>Velora</b><em>RITUALS · STUDIO · BOOK</em></div>
+            <div class="s-body"><div><h4>Beauty, in<br><i>harmony.</i></h4><p>Facials, brows and skin rituals in a calm studio.</p><span class="pill">BOOK A RITUAL</span></div><div class="arch"></div></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="tags"><span class="tag">Beauty Studio Website Concept</span><span class="tag c">Concept Project</span></div>
+          <h3>VELORA</h3>
+          <p>An elegant beauty studio website concept focused on visual harmony, refined branding, and a smooth customer experience.</p>
+          <button class="view" data-open="vel">View Project <svg><use href="#up-right"/></svg></button>
+        </div>
+      </article>
+
+      <article class="work reveal" style="--d:.12s" data-id="flo">
+        <div class="work-prev pv-flo">
+          <div class="site flo" role="img" aria-label="Concept mockup of the FLOWBASE SaaS landing page: dark interface with a dashboard card and bar chart">
+            <div class="s-bar" style="color:#fff"><i></i><i></i><i></i></div>
+            <div class="s-nav"><b>flowbase</b><em>PRODUCT · PRICING · LOGIN</em></div>
+            <div class="s-body"><div><h4>Work, in a<br><span class="grad-text">clear flow.</span></h4><p>One calm workspace for your team's projects.</p><span class="pill">Get started</span></div><div class="dash"><div class="kpis"><i></i><i></i><i></i></div><div class="chart"><i style="height:30%"></i><i style="height:52%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:58%"></i><i style="height:92%"></i></div></div></div>
+          </div>
+        </div>
+        <div class="work-info">
+          <div class="tags"><span class="tag">SaaS Website Concept</span><span class="tag c">Concept Project</span></div>
+          <h3>FLOWBASE</h3>
+          <p>A modern SaaS landing page concept featuring clean interfaces, structured content, and a technology-focused visual identity.</p>
+          <button class="view" data-open="flo">View Project <svg><use href="#up-right"/></svg></button>
+        </div>
+      </article>
+    </div>
+    <p class="note reveal">All projects shown are independent portfolio concepts created by WEBNORA — not client work.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="sec" id="why">
+  <div class="container why">
+    <div class="sec-head reveal">
+      <div class="kicker">Why WEBNORA</div>
+      <h2>Why Choose <span class="grad-text">WEBNORA?</span></h2>
+      <p>Good design is more than appearance. It is about creating a digital experience that works.</p>
+    </div>
+    <div class="feats">
+      <div class="feat reveal"><span class="n grad-text">01</span><h3>Modern Design</h3><p>Contemporary visual identities designed to make your business stand out.</p></div>
+      <div class="feat reveal" style="--d:.1s"><span class="n grad-text">02</span><h3>Responsive Experience</h3><p>Websites designed to work beautifully across desktop, tablet, and mobile.</p></div>
+      <div class="feat reveal" style="--d:.2s"><span class="n grad-text">03</span><h3>User-Focused Approach</h3><p>Clear navigation and thoughtful layouts that make every interaction intuitive.</p></div>
+      <div class="feat reveal" style="--d:.3s"><span class="n grad-text">04</span><h3>Attention to Detail</h3><p>Every element is carefully considered, from typography to interactions.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec alt" id="process">
+  <div class="container">
+    <div class="sec-head center reveal">
+      <div class="kicker">Our Process</div>
+      <h2>From Idea to <span class="grad-text">Digital Experience</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">01</div><h3>Discovery</h3><p>Understanding your business, goals, audience, and vision.</p></div>
+      <div class="step reveal" style="--d:.12s"><div class="num">02</div><h3>Design</h3><p>Creating the visual direction, layout, and user experience.</p></div>
+      <div class="step reveal" style="--d:.24s"><div class="num">03</div><h3>Development</h3><p>Building a responsive and functional website.</p></div>
+      <div class="step reveal" style="--d:.36s"><div class="num">04</div><h3>Launch</h3><p>Final checks and preparation for publishing.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="container about">
+    <div class="about-visual reveal" aria-hidden="true">
+      <div class="orb" style="width:220px;height:220px;background:var(--purple);top:-40px;right:-40px;opacity:.5"></div>
+      <div class="orb" style="width:200px;height:200px;background:var(--blue);bottom:-40px;left:-30px;opacity:.45"></div>
+      <svg viewBox="0 0 64 64"><path d="M10 18l9 28 13-20 13 20 9-28" fill="none" stroke="url(#ig)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div class="about-text reveal" style="--d:.15s">
+      <div class="kicker">About</div>
+      <h2>Small Studio. <span class="grad-text">Big Ideas.</span></h2>
+      <p>WEBNORA is an independent digital studio focused on creating modern websites and meaningful online experiences.</p>
+      <p>Our goal is to combine thoughtful design, modern technology, and attention to detail to help businesses build a stronger digital presence.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec" id="contact" style="padding-top:40px">
+  <div class="container">
+    <div class="contact-box reveal">
+      <div>
+        <div class="kicker">Contact</div>
+        <h2>Have a Project <span class="grad-text">in Mind?</span></h2>
+        <p class="lead">Let's turn your idea into something exceptional. Tell us a little about your project and let's start a conversation.</p>
+        <a class="mail" href="mailto:contact.webnora@gmail.com"><span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><b>contact.webnora@gmail.com</b></a>
+      </div>
+      <form id="form" novalidate>
+        <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required><span class="msg">Please enter your name.</span></div>
+        <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="msg">Please enter a valid email address.</span></div>
+        <div class="field"><label for="company">Business / Company</label><input id="company" name="company" autocomplete="organization"><span class="msg"></span></div>
+        <div class="field"><label for="type">Project Type</label>
+          <select id="type" name="type" required>
+            <option value="">Select…</option>
+            <option>Website Design</option><option>Web Development</option><option>UI/UX Design</option><option>Full Website (Design + Development)</option><option>Something else</option>
+          </select><span class="msg">Please choose a project type.</span></div>
+        <div class="field full"><label for="message">Message</label><textarea id="message" name="message" required minlength="10"></textarea><span class="msg">Please write a short message (at least 10 characters).</span></div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit"><span>Send Message</span></button>
+          <div class="status" id="status" role="status" aria-live="polite"></div>
+          <p class="hint">This site has no server. "Send Message" opens your email app with the message ready to send to contact.webnora@gmail.com.</p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot">
+      <div>
+        <a href="#home" class="logo" aria-label="WEBNORA home"><svg class="logo-mark" aria-hidden="true"><use href="#mark"/></svg><span>WEB<b>NORA</b></span></a>
+        <p class="desc">An independent digital studio creating modern websites and meaningful online experiences.</p>
+      </div>
+      <div><h4>Navigation</h4><ul><li><a href="#home">Home</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Website Design</a></li><li><a href="#services">Web Development</a></li><li><a href="#services">UI/UX Design</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:contact.webnora@gmail.com">contact.webnora@gmail.com</a></li><li><a href="https://www.instagram.com/webnora.info/" target="_blank" rel="noopener noreferrer">Instagram — @webnora.info</a></li></ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 WEBNORA. All rights reserved.</span>
+      <a href="#home" class="to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="dlg" aria-labelledby="dlgTitle">
+  <div class="dlg-wrap">
+    <button class="dlg-close" id="dlgClose" aria-label="Close">×</button>
+    <div class="dlg-prev" id="dlgPrev"></div>
+    <div class="dlg-info"><div class="tags"><span class="tag c">Concept Project</span><span class="tag" id="dlgCat"></span></div><h3 id="dlgTitle"></h3><p id="dlgDesc"></p><p style="margin-top:14px;font-size:14px">This is an independent portfolio concept by WEBNORA. It is not a client project and the business shown did not commission it.</p></div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+  var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s))};
+
+  // sticky nav state
+  var nav=$('#nav');
+  function onScroll(){nav.classList.toggle('scrolled',window.scrollY>20)}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // mobile menu
+  var burger=$('#burger'),menu=$('#mmenu');
+  function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.style.overflow=o?'hidden':''}
+  burger.addEventListener('click',function(){setMenu(!menu.classList.contains('open'))});
+  $$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
+  window.addEventListener('resize',function(){if(window.innerWidth>860)setMenu(false)});
+
+  // scroll reveal
+  var rev=$$('.reveal');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+    rev.forEach(function(el){io.observe(el)});
+  }else rev.forEach(function(el){el.classList.add('in')});
+
+  // active nav link
+  var links=$$('.nav-links a'),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  var secs=['home','services','portfolio','about','contact'].map(function(id){return document.getElementById(id)});
+  if('IntersectionObserver' in window){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('active')});var l=map[e.target.id];if(l)l.classList.add('active')}})},{rootMargin:'-45% 0px -50% 0px'});
+    secs.forEach(function(s){if(s)so.observe(s)});
+  }
+
+  // project modal
+  var dlg=$('#dlg');
+  $$('.view').forEach(function(b){b.addEventListener('click',function(){
+    var card=b.closest('.work'),prev=$('.work-prev',card);
+    var p=$('#dlgPrev');p.className='dlg-prev '+prev.className.replace('work-prev','').trim();
+    p.innerHTML=prev.innerHTML;
+    $('#dlgTitle').textContent=$('h3',card).textContent;
+    $('#dlgCat').textContent=$('.tag',card).textContent;
+    $('#dlgDesc').textContent=$('p',card).textContent;
+    if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','');
+  })});
+  function closeDlg(){if(dlg.close)dlg.close();else dlg.removeAttribute('open')}
+  $('#dlgClose').addEventListener('click',closeDlg);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)closeDlg()});
+
+  // form validation + mailto fallback
+  var form=$('#form'),status=$('#status');
+  function setErr(f,bad){var w=f.closest('.field');w.classList.toggle('err',bad);f.setAttribute('aria-invalid',bad)}
+  function check(f){
+    var v=f.value.trim(),bad=false;
+    if(f.required&&!v)bad=true;
+    if(f.type==='email'&&v&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v))bad=true;
+    if(f.id==='message'&&v&&v.length<10)bad=true;
+    setErr(f,bad);return !bad;
+  }
+  $$('input,select,textarea',form).forEach(function(f){f.addEventListener('blur',function(){if(f.required)check(f)});f.addEventListener('input',function(){if(f.closest('.field').classList.contains('err'))check(f)})});
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var ok=true,first=null;
+    $$('input,select,textarea',form).forEach(function(f){if(f.required||f.value){if(!check(f)){ok=false;if(!first)first=f}}});
+    status.className='status show';
+    if(!ok){status.textContent='Please fix the highlighted fields and try again.';first&&first.focus();return}
+    var d=new FormData(form);
+    var body='Name: '+d.get('name')+'\nEmail: '+d.get('email')+'\nBusiness / Company: '+(d.get('company')||'—')+'\nProject Type: '+d.get('type')+'\n\n'+d.get('message');
+    var href='mailto:contact.webnora@gmail.com?subject='+encodeURIComponent('New project enquiry — '+d.get('name'))+'&body='+encodeURIComponent(body);
+    status.className='status show ok';
+    status.innerHTML='Your message can\'t be sent directly from this page. We\'re opening your email app with everything filled in — just press send. Nothing opened? <a href="'+href+'">Click here</a> or write to contact.webnora@gmail.com.';
+    window.location.href=href;
+  });
+})();
+</script>
+</body>
+</html>
